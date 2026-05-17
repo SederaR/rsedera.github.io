@@ -1,0 +1,254 @@
+/* ══════════════════════════════════════════
+   STYLE.CSS — Portfolio RALAIVAO Sedera
+   ══════════════════════════════════════════ */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:#0b0b0b;color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:root{--lime:#cbff00;--brand:#ff5500;--dark:#0b0b0b;--card:#141414;--card2:#1a1a1a;--border:#222}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--lime);border-radius:2px}
+
+/* ── CURSOR GLOW ── */
+#glow{position:fixed;width:600px;height:600px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(203,255,0,.04) 0%,transparent 60%);z-index:0;transition:left .12s,top .12s}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:18px 64px;transition:background .35s,border .35s}
+#nav.scrolled{background:rgba(11,11,11,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-links{display:flex;gap:36px}
+.nl{color:#555;text-decoration:none;font-size:14px;font-weight:500;position:relative;transition:color .2s}
+.nl:hover{color:#fff}
+.nl.act{color:#fff;font-weight:700}
+.nl.act::after{content:'';position:absolute;bottom:-5px;left:0;right:0;height:2px;background:var(--lime);border-radius:1px}
+.nav-cta{border:1.5px solid #fff;color:#fff;border-radius:99px;padding:9px 22px;font-size:13px;font-weight:500;text-decoration:none;font-family:inherit;background:transparent;cursor:pointer;transition:all .2s}
+.nav-cta:hover{background:#fff;color:#000}
+
+/* ── SECTIONS ── */
+section{padding:100px 64px;position:relative}
+
+/* ── REVEAL ── */
+[data-v]{opacity:0;transition:opacity .75s ease,transform .75s ease}
+[data-v=up]{transform:translateY(36px)}[data-v=left]{transform:translateX(-48px)}[data-v=right]{transform:translateX(48px)}[data-v=scale]{transform:scale(.93)}
+[data-v].on{opacity:1;transform:none}
+
+/* ── PORTRAIT CARD ── */
+.pcard{background:#fff;border-radius:22px;padding:18px;width:288px;flex-shrink:0}
+.pcard-img{border-radius:14px;overflow:hidden;background:#c8b898;position:relative}
+.pcard-img svg{width:100%;height:100%;display:block}
+.dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(0,0,0,.14) 1px,transparent 1px);background-size:5px 5px}
+.pcard-name{font-size:17px;font-weight:900;text-align:center;color:#000;text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+.pcard-role{text-align:center;color:#999;font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin-top:3px}
+.pcard-divider{border-top:1px solid #eee;margin:12px 0;padding-top:12px}
+.pcard-quote{text-align:center;font-size:11px;color:#888;text-transform:uppercase;line-height:1.75;letter-spacing:.02em}
+.pcard-fire{text-align:center;margin-top:8px;font-size:18px}
+
+/* ── DISCOVER BTN ── */
+.disc-btn{display:flex;align-items:center;justify-content:space-between;background:var(--card2);border-radius:99px;padding:10px 10px 10px 24px;text-decoration:none;color:#fff;font-size:14px;font-weight:500;margin-top:14px;width:288px;transition:background .2s}
+.disc-btn:hover{background:#222}
+.disc-icon{width:40px;height:40px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;color:#000;font-size:18px;font-weight:700;flex-shrink:0}
+
+/* ── GHOST TEXT ── */
+.ghost{-webkit-text-stroke:1.5px #2e2e2e;color:transparent}
+
+/* ── TEAM AVATARS ── */
+.team-row{display:flex;align-items:center;gap:12px;margin-bottom:36px}
+.av{width:34px;height:34px;border-radius:50%;background:#444;border:2px solid #0b0b0b}
+.av+.av{margin-left:-10px}
+
+/* ── SERVICE CARDS ── */
+.scard{border-radius:22px;padding:26px;cursor:pointer;transition:transform .3s}
+.scard:hover{transform:translateY(-5px)}
+.scard-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:36px}
+
+/* ── TAG PILLS ── */
+.tag-pill{border:1.5px solid #222;border-radius:99px;padding:8px 18px;font-size:13px;color:#777;cursor:default;transition:all .2s;display:inline-block}
+.tag-pill:hover{border-color:var(--lime);color:var(--lime)}
+
+/* ── ABOUT STATS ── */
+.stats-row{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:48px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-bottom:80px}
+.stat-n{font-size:56px;font-weight:900;line-height:1}
+
+/* ── PHIL CARDS ── */
+.phil-card{background:var(--card);border-radius:22px;padding:34px}
+
+/* ── CTA LIME ── */
+.cta-lime{background:var(--lime);border-radius:26px;padding:64px;text-align:center;overflow:hidden;position:relative}
+.cta-lime::before{content:'↗';position:absolute;right:48px;top:50%;transform:translateY(-50%);font-size:180px;font-weight:900;color:#000;opacity:.05;line-height:1;pointer-events:none}
+
+/* ── PROCESS ── */
+.proc-step{display:flex;gap:28px;padding-bottom:48px;position:relative}
+.proc-step:not(:last-child)::after{content:'';position:absolute;left:19px;top:42px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--brand),transparent)}
+.proc-circle{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;position:relative;z-index:1}
+.proc-circle.pend{border:2px solid var(--brand);color:var(--brand);background:#0b0b0b}
+.proc-circle.done{background:var(--lime);color:#000}
+
+/* ── PROJECT CARDS ── */
+.proj-card{background:var(--card);border-radius:20px;overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:pointer}
+.proj-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.proj-img{background:#f0ece4;display:flex;align-items:center;justify-content:center;font-size:52px}
+
+/* ── FILTER PILLS ── */
+.fpill{border:1.5px solid #2a2a2a;border-radius:99px;padding:8px 20px;font-size:13px;font-family:inherit;color:#666;background:transparent;cursor:pointer;transition:all .2s}
+.fpill.act{background:#fff;color:#000;border-color:#fff}
+.fpill:not(.act):hover{border-color:#555;color:#fff}
+
+/* ── TECH GRID ── */
+.tech-item{border:1px solid #222;border-radius:14px;padding:16px 12px;text-align:center;transition:border .2s;cursor:default}
+.tech-item:hover{border-color:var(--lime)}
+
+/* ── WIP BARS ── */
+.wip-card{background:var(--card2);border-radius:16px;padding:22px}
+.wip-track{height:2px;background:#2a2a2a;border-radius:99px;overflow:hidden;margin:0 0 6px}
+.wip-fill{height:100%;background:var(--lime);border-radius:99px;width:0;transition:width 1.4s ease}
+
+/* ── CONTACT FORM ── */
+.form-card{background:var(--card);border-radius:26px;padding:38px}
+.ifield{width:100%;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:13px;padding:13px 16px;font-size:14px;font-family:inherit;color:#fff;outline:none;transition:border .25s;display:block}
+.ifield:focus{border-color:var(--lime)}
+.ifield::placeholder{color:#444}
+.type-pill{border:1.5px solid #2a2a2a;border-radius:99px;padding:8px 18px;font-size:13px;font-family:inherit;color:#777;background:transparent;cursor:pointer;transition:all .2s}
+.type-pill.act{background:var(--lime);color:#000;border-color:var(--lime)}
+.type-pill:not(.act):hover{border-color:#555;color:#fff}
+.info-icon{width:48px;height:48px;border-radius:14px;background:var(--card);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ── FOOTER ── */
+footer{padding:22px 64px;border-top:1px solid #1a1a1a;text-align:center;font-size:12px;color:#444}
+
+/* ── ANIMATIONS ── */
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp .45s ease both}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE — Breakpoints
+   • ≤1024px  → Tablet
+   • ≤768px   → Mobile paysage / petite tablette
+   • ≤480px   → Mobile portrait
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── TABLET (≤1024px) ── */
+@media(max-width:1024px){
+
+  /* Sections */
+  section{padding:80px 40px}
+  footer{padding:20px 40px}
+
+  /* Nav */
+  #nav{padding:16px 40px}
+
+  /* Home : empiler portrait + contenu */
+  #home .home-grid{grid-template-columns:1fr!important;gap:48px!important}
+  .pcard{width:100%;max-width:320px}
+  .disc-btn{width:100%;max-width:320px}
+
+  /* About : empiler les deux colonnes */
+  #about .about-intro-grid{grid-template-columns:1fr!important;gap:48px!important}
+
+  /* Stats : 2 colonnes */
+  .stats-row{grid-template-columns:1fr 1fr!important;gap:30px!important}
+
+  /* Portfolio : empiler sidebar + contenu */
+  #portfolio .port-grid{grid-template-columns:1fr!important;gap:40px!important}
+  #portfolio .port-sidebar{position:static!important;width:100%;max-width:340px}
+
+  /* Tech grid : 4 colonnes */
+  #tech-grid{grid-template-columns:repeat(4,1fr)!important}
+
+  /* WIP grid : 2 colonnes */
+  #wip-grid{grid-template-columns:1fr 1fr!important}
+
+  /* Contact : empiler */
+  #contact .contact-grid{grid-template-columns:1fr!important;gap:48px!important}
+}
+
+/* ── MOBILE PAYSAGE / PETITE TABLETTE (≤768px) ── */
+@media(max-width:768px){
+
+  /* Sections */
+  section{padding:70px 24px}
+  footer{padding:18px 24px}
+
+  /* Nav : masquer les liens, garder logo + CTA */
+  #nav{padding:14px 24px}
+  .nav-links{display:none}
+
+  /* Nav hamburger (affiché à la place) */
+  #nav-hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+  #nav-hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+
+  /* Menu mobile (caché par défaut, ouvert via JS) */
+  #nav-mobile-menu{
+    display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+    background:rgba(11,11,11,.97);z-index:998;
+    flex-direction:column;align-items:center;justify-content:center;gap:40px
+  }
+  #nav-mobile-menu.open{display:flex}
+  #nav-mobile-menu .nl{font-size:28px;font-weight:700}
+  #nav-mobile-menu-close{position:absolute;top:24px;right:24px;font-size:28px;color:#fff;cursor:pointer;background:none;border:none}
+
+  /* Home */
+  .pcard{max-width:100%}
+  .disc-btn{max-width:100%}
+  .scard-grid{grid-template-columns:1fr!important}
+
+  /* Stats : 2 colonnes compactes */
+  .stats-row{grid-template-columns:1fr 1fr!important;gap:24px 16px!important;padding:32px 0!important}
+  .stat-n{font-size:42px!important}
+
+  /* Philosophie : 1 colonne */
+  #phil-cards{grid-template-columns:1fr!important}
+
+  /* CTA lime */
+  .cta-lime{padding:40px 28px!important}
+  .cta-lime::before{font-size:100px!important;right:16px!important}
+
+  /* Portfolio sidebar */
+  #portfolio .port-sidebar{max-width:100%}
+  #tech-grid{grid-template-columns:repeat(3,1fr)!important}
+  #wip-grid{grid-template-columns:1fr!important}
+
+  /* Projet featured : empiler image + texte */
+  #proj-grid .proj-card[style*="display:flex"]{flex-direction:column!important}
+  #proj-grid .proj-img[style*="width:260px"]{width:100%!important;height:180px!important}
+
+  /* Formulaire contact : 1 colonne */
+  .form-card .form-grid{grid-template-columns:1fr!important}
+  .form-card{padding:24px!important}
+}
+
+/* ── MOBILE PORTRAIT (≤480px) ── */
+@media(max-width:480px){
+
+  /* Sections */
+  section{padding:56px 16px}
+  footer{padding:16px}
+
+  /* Nav */
+  #nav{padding:12px 16px}
+
+  /* Stats : 1 colonne */
+  .stats-row{grid-template-columns:1fr 1fr!important;gap:20px!important}
+  .stat-n{font-size:36px!important}
+
+  /* Tech grid : 2 colonnes */
+  #tech-grid{grid-template-columns:repeat(2,1fr)!important}
+
+  /* Type pills wrappées */
+  #type-pills{flex-wrap:wrap}
+
+  /* Formulaire */
+  .ifield{font-size:16px!important} /* évite le zoom iOS */
+
+  /* CTA lime */
+  .cta-lime{padding:32px 20px!important;border-radius:18px!important}
+
+  /* Portrait card */
+  .pcard{padding:14px}
+  .pcard-name{font-size:15px!important}
+
+  /* Filtres : wrap */
+  #filter-row{gap:8px!important}
+  .fpill{padding:7px 14px!important;font-size:12px!important}
+
+  /* Projet cards secondaires : 1 colonne */
+  #proj-grid > div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+}
